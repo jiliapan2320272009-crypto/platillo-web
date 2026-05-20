@@ -1,0 +1,398 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fruta con Granola | Demostración Gastronómica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#e0f7ff,#ecfdf5,#dbeafe);
+  color:#083344;
+  overflow-x:hidden;
+}
+
+/* Fondo animado */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(16,185,129,.15), transparent 25%),
+    radial-gradient(circle at 80% 30%, rgba(6,182,212,.15), transparent 25%),
+    radial-gradient(circle at 40% 80%, rgba(59,130,246,.12), transparent 25%);
+  animation:mover 18s linear infinite alternate;
+  z-index:-1;
+}
+@keyframes mover{
+  from{transform:scale(1) rotate(0deg)}
+  to{transform:scale(1.1) rotate(4deg)}
+}
+
+nav{
+  position:fixed;
+  top:0;left:0;width:100%;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:15px;
+  background:rgba(8,51,68,.75);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  padding:10px 18px;
+  border-radius:999px;
+  transition:.3s;
+}
+nav a:hover{background:#10b981; transform:translateY(-2px)}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:120px 20px 60px;
+  background:
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+    url('https://joyfoodsunshine.com/wp-content/uploads/2017/08/healthy-homemade-granola-recipe-16x9-2.jpg') center/cover no-repeat;
+  color:#fff;
+}
+.hero-box{
+  max-width:900px;
+  animation:entrada 1.5s ease;
+}
+.hero h1{
+  font-size:clamp(3rem,8vw,6rem);
+  font-weight:800;
+  text-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+.hero p{
+  margin:20px 0 30px;
+  font-size:1.25rem;
+}
+.btn{
+  display:inline-block;
+  padding:16px 34px;
+  border-radius:999px;
+  text-decoration:none;
+  color:#fff;
+  font-weight:700;
+  background:linear-gradient(90deg,#10b981,#06b6d4,#3b82f6);
+  background-size:200% 200%;
+  animation:gradiente 4s infinite;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+  transition:.3s;
+}
+.btn:hover{transform:scale(1.07)}
+
+section{padding:90px 20px}
+.container{max-width:1200px;margin:auto}
+
+h2{
+  text-align:center;
+  font-size:clamp(2.2rem,5vw,3.5rem);
+  margin-bottom:40px;
+  color:#065f46;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:28px;
+}
+
+.card{
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(255,255,255,.7);
+  backdrop-filter:blur(12px);
+  border-radius:28px;
+  padding:30px;
+  box-shadow:0 20px 40px rgba(15,23,42,.08);
+  transition:.4s;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, rgba(16,185,129,.08), rgba(6,182,212,.08));
+  opacity:0;
+  transition:.4s;
+}
+.card:hover::before{opacity:1}
+.card:hover{transform:translateY(-10px) scale(1.02)}
+.card > *{position:relative;z-index:1}
+
+.card h3{margin-bottom:12px;font-size:1.5rem}
+.card p, li{line-height:1.8}
+ul{padding-left:22px}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:14px;text-align:center}
+th{background:#06b6d4;color:#fff}
+tr:nth-child(even){background:#f0fdfa}
+
+.badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+  margin-top:20px;
+}
+.badge{
+  background:#d1fae5;
+  color:#065f46;
+  padding:10px 18px;
+  border-radius:999px;
+  font-weight:600;
+}
+
+.counter{
+  font-size:4rem;
+  font-weight:800;
+  color:#0ea5e9;
+  text-align:center;
+}
+
+footer{
+  background:#064e3b;
+  color:#fff;
+  text-align:center;
+  padding:35px 20px;
+}
+
+.top{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:58px;height:58px;
+  border:none;
+  border-radius:50%;
+  font-size:1.5rem;
+  color:#fff;
+  background:linear-gradient(135deg,#10b981,#0ea5e9);
+  box-shadow:0 12px 25px rgba(0,0,0,.25);
+  cursor:pointer;
+}
+
+.fruit{
+  position:absolute;
+  font-size:2rem;
+  animation:flotar 6s infinite ease-in-out;
+  opacity:.9;
+}
+.f1{top:12%;left:8%}
+.f2{top:20%;right:10%;animation-delay:1s}
+.f3{bottom:18%;left:12%;animation-delay:2s}
+.f4{bottom:12%;right:15%;animation-delay:3s}
+
+@keyframes flotar{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-20px) rotate(8deg)}
+}
+@keyframes entrada{
+  from{opacity:0;transform:translateY(50px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes gradiente{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.reveal{opacity:0;transform:translateY(40px);transition:.8s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media (max-width:768px){
+  nav{flex-wrap:wrap;gap:8px}
+  nav a{padding:8px 12px;font-size:.9rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#beneficios">Beneficios</a>
+  <a href="#nutricion">Nutrición</a>
+  <a href="#receta">Receta</a>
+  <a href="#dato">Dato Curioso</a>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="fruit f1">🍓</div>
+  <div class="fruit f2">🥝</div>
+  <div class="fruit f3">🍌</div>
+  <div class="fruit f4">🫐</div>
+
+  <div class="hero-box">
+    <h1>🍓 Fruta con Granola 🥝</h1>
+    <p>Una combinación deliciosa, fresca y nutritiva que aporta energía, fibra y vitaminas.</p>
+    <a href="#beneficios" class="btn">Explorar Platillo</a>
+  </div>
+</header>
+
+<section class="reveal">
+  <div class="container">
+    <h2>¿Por qué es tan especial?</h2>
+    <div class="card">
+      <p>
+        La fruta con granola es uno de los desayunos más completos y coloridos. Combina frutas frescas como
+        fresa, plátano, kiwi y uvas con granola crujiente y yogur natural. Su sabor, textura y valor nutrimental
+        la convierten en una excelente opción para estudiantes, deportistas y cualquier persona que quiera alimentarse mejor.
+      </p>
+      <div class="badges">
+        <span class="badge">Alta en fibra</span>
+        <span class="badge">Vitaminas y minerales</span>
+        <span class="badge">Energía natural</span>
+        <span class="badge">Fácil de preparar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="beneficios" class="reveal">
+  <div class="container">
+    <h2>Beneficios Nutricionales</h2>
+    <div class="grid">
+      <div class="card"><h3>🍊 Vitaminas</h3><p>Las frutas aportan vitamina C, potasio y antioxidantes.</p></div>
+      <div class="card"><h3>🌾 Fibra</h3><p>Mejora la digestión y ayuda a sentir saciedad.</p></div>
+      <div class="card"><h3>⚡ Energía</h3><p>Sus carbohidratos naturales proporcionan energía para el día.</p></div>
+      <div class="card"><h3>🦴 Calcio</h3><p>El yogur aporta calcio y proteínas para huesos y músculos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="nutricion" class="reveal">
+  <div class="container">
+    <h2>Información Nutrimental</h2>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <tr><th>Nutriente</th><th>Cantidad aproximada</th></tr>
+          <tr><td>Calorías</td><td>320 kcal</td></tr>
+          <tr><td>Proteínas</td><td>9 g</td></tr>
+          <tr><td>Carbohidratos</td><td>48 g</td></tr>
+          <tr><td>Fibra</td><td>7 g</td></tr>
+          <tr><td>Grasas saludables</td><td>8 g</td></tr>
+          <tr><td>Vitamina C</td><td>35% del valor diario</td></tr>
+          <tr><td>Calcio</td><td>15% del valor diario</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="receta" class="reveal">
+  <div class="container">
+    <h2>Receta Paso a Paso</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>🛒 Ingredientes</h3>
+        <ul>
+          <li>1 taza de fresas</li>
+          <li>1 plátano</li>
+          <li>1 kiwi</li>
+          <li>1/2 taza de uvas</li>
+          <li>1/2 taza de granola</li>
+          <li>1/2 taza de yogur natural</li>
+          <li>1 cucharadita de miel (opcional)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>👩‍🍳 Preparación</h3>
+        <ul>
+          <li>Lava y corta las frutas.</li>
+          <li>Colócalas en un tazón.</li>
+          <li>Agrega el yogur natural.</li>
+          <li>Espolvorea la granola.</li>
+          <li>Decora con miel si lo deseas.</li>
+          <li>¡Sirve y disfruta!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dato" class="reveal">
+  <div class="container">
+    <h2>Dato Curioso</h2>
+    <div class="card">
+      <div class="counter" id="contador">0</div>
+      <p style="text-align:center;margin-top:10px;">
+        gramos aproximados de frutas y granola que forman una porción deliciosa y balanceada.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="estilo-vida" class="reveal">
+  <div class="container">
+    <h2>🥗 Un Estilo de Vida Saludable</h2>
+    <div class="card" style="text-align:center;">
+      <img
+        src="https://th.bing.com/th/id/R.217cc86c1198bd92033764c187ed563f?rik=ZawZkcM9ltLrFw&riu=http%3a%2f%2fwww.calidadpascual.com%2fwp-content%2fuploads%2f2022%2f10%2fdb100ca2174cd1335e50bae480e19634-1296x600.jpeg&ehk=klmRFRys%2bl%2bJWikn0ERTPIsCDBw8hmnnokcjQk1SN7Y%3d&risl=&pid=ImgRaw&r=0"
+        alt="Persona comiendo saludable"
+        style="width:100%; max-width:900px; border-radius:24px; box-shadow:0 20px 40px rgba(0,0,0,.15); margin-bottom:25px;"
+      >
+      <p style="font-size:1.15rem;">
+        Comer frutas con granola es una forma divertida y deliciosa de cuidar tu cuerpo.
+        Este platillo ayuda a tener más energía, concentrarte mejor en la escuela y mantenerte fuerte y saludable.
+        ¡Los colores de las frutas lo hacen atractivo para niños y jóvenes!
+      </p>
+      <div class="badges">
+        <span class="badge">😊 Más energía</span>
+        <span class="badge">🧠 Mejor concentración</span>
+        <span class="badge">💪 Cuerpo fuerte</span>
+        <span class="badge">🌈 Colores divertidos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>🥣 Fruta con Granola | Demostración Gastronómica | COBAEH CEMSaD Jiliapan | Grupo 6101</p>
+  <p>Integrantes:Sharlyn Perez Ruiz, Delia Andrade Callejas, Froilan Simon Muñoz Fraide, Matt Hardy Perez Vasquez,Arturo Pérez Santana</p>
+</footer>
+
+<button class="top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<script>
+// Animación al hacer scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Contador animado
+const contador = document.getElementById('contador');
+let valor = 0;
+const meta = 250;
+const intervalo = setInterval(() => {
+  valor += 5;
+  contador.textContent = valor;
+  if (valor >= meta) {
+    contador.textContent = meta;
+    clearInterval(intervalo);
+  }
+}, 40);
+</script>
+
+</body>
+</html>
+```
